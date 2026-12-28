@@ -1,0 +1,41 @@
+{
+  id: 2026122801,
+  name: 'Kitty TV 去广告补充',
+  version: 1,
+  author: 'kitty',
+  supportUri: 'https://github.com/wpc6666/tvbox-live',
+  categories: [
+    { key: 0, name: '开屏广告' },
+    { key: 1, name: '局部广告' },
+  ],
+  globalGroups: [],
+  apps: [
+    {
+      id: 'com.xiaodianshi.tv.yst',
+      name: '云视听小电视',
+      groups: [
+        {
+          key: 0,
+          name: '开屏广告-“立即拿下”推广弹窗',
+          desc: '启动时的推广弹窗只有“立即拿下！”按钮、没有关闭按钮，匹配后自动按返回键退出',
+          fastQuery: true,
+          matchTime: 12000,
+          resetMatch: 'app',
+          actionCdKey: 0,
+          actionMaximum: 1,
+          actionMaximumKey: 0,
+          priorityTime: 10000,
+          rules: [
+            {
+              key: 0,
+              name: '返回关闭推广弹窗',
+              activityIds: 'com.xiaodianshi.tv.yst.ui.messagedialog.MessageDialogActivity',
+              matches: '[text="立即拿下！"][visibleToUser=true]',
+              action: 'back',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
