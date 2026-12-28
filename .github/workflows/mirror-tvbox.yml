@@ -11,12 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and commit config files
+      - name: Download from signed tmpfiles links and commit
         run: |
+          set -e
           mkdir -p spider
-          curl -fsSL 'https://aka.doubaocdn.com/s/Add0Zr5Z7r' -o spider/fty-spider.jar
-          curl -fsSL 'https://aka.doubaocdn.com/s/aa6vbFryVh' -o tvbox.json
+          curl -fsSL 'https://tmpfiles.org/wJAa8BuZYbr6/fty-spider.jar' -o /tmp/jar_page.html
+          JAR_URL=$(grep -o 'https://tmpfiles.org/dl/[^"]*' /tmp/jar_page.html | head -1)
+          echo "jar link: $JAR_URL"
+          curl -fsSL "$JAR_URL" -o spider/fty-spider.jar
+          curl -fsSL 'https://tmpfiles.org/wnAj8LutPj6t/tvbox.json' -o /tmp/json_page.html
+          JSON_URL=$(grep -o 'https://tmpfiles.org/dl/[^"]*' /tmp/json_page.html | head -1)
+          echo "json link: $JSON_URL"
+          curl -fsSL "$JSON_URL" -o tvbox.json
           md5sum spider/fty-spider.jar
+          ls -l tvbox.json spider/fty-spider.jar
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add spider/fty-spider.jar tvbox.json
